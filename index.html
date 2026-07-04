@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM CRITICAL ERROR</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            background: linear-gradient(rgba(0, 225, 0, 0.1) 50%, rgba(0, 0, 0, 0) 50%), linear-gradient(90deg, rgba(0, 30, 0, 1), rgba(0, 0, 0, 1));
+            background-size: 100% 4px, 6px 100%;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            border: 1px solid #00ff00;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+            background-color: rgba(0, 10, 0, 0.85);
+        }
+        .alert-header {
+            color: #ff0000;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            animation: blink 1s infinite;
+        }
+        .terminal-line {
+            margin: 10px 0;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .system-status { color: #ffffff; }
+        .progress-container {
+            width: 100%;
+            border: 1px solid #00ff00;
+            margin: 15px 0;
+            height: 25px;
+            position: relative;
+            background: #001100;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #00ff00;
+            transition: width 0.1s linear;
+        }
+        .progress-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 3px;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .danger-text { color: #ff3333; }
+        .credits {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #555555;
+            border-top: 1px dashed #00ff00;
+            padding-top: 15px;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="matrix-bg"></div>
+
+<div class="container">
+    <div class="alert-header">⚠️ YOUR ACCOUNT HAS BEEN HACKED ⚠️</div>
+    <div id="terminal"></div>
+    <div id="progress-area" style="display: none;">
+        <div class="terminal-line system-status" id="progress-label">UPLOADING SYSTEM FILES...</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="bar"></div>
+            <div class="progress-text" id="percent">0%</div>
+        </div>
+    </div>
+    <div class="credits">your ip address :171.114.85.180</div>
+</div>
+
+<script>
+    const logs = [
+        { text: "[*] Initializing exploit payload...", delay: 500 },
+        { text: "[*] Bypass firewall: SUCCESSFUL", delay: 800 },
+        { text: "[*] Establishing secure back-channel connection...", delay: 600 },
+        { text: "[!] TARGET IP ADDRESS SPOTTED: " + (Math.floor(Math.random() * 255) + 1) + "." + Math.floor(Math.random() * 255) + "." + Math.floor(Math.random() * 255) + "." + Math.floor(Math.random() * 255), delay: 900 },
+        { text: "[*] TRACKING GEOLOCATION...", delay: 700 },
+        { text: "[+] LATITUDE: 37.7749° N | LONGITUDE: -122.4194° W", delay: 800 },
+        { text: "[*] ACCESSING LOCAL FILESYSTEM...", delay: 600 },
+        { text: "[!] Warning: Sensitive data directory detected.", delay: 400, type: 'danger' },
+        { text: "[*] PREPARING REMOTE DATA TRANSIT...", delay: 1000 }
+    ];
+
+    const terminal = document.getElementById('terminal');
+    const progressArea = document.getElementById('progress-area');
+    const progressBar = document.getElementById('bar');
+    const progressPercent = document.getElementById('percent');
+    const progressLabel = document.getElementById('progress-label');
+    let currentLogIndex = 0;
+
+    function playAudioTone() {
+        try {
+            const context = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = context.createOscillator();
+            const gain = context.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, context.currentTime);
+            gain.gain.setValueAtTime(0.02, context.currentTime);
+            osc.connect(gain);
+            gain.connect(context.destination);
+            osc.start();
+            osc.stop(context.currentTime + 0.05);
+        } catch(e) {}
+    }
+
+    function printLog() {
+        if (currentLogIndex < logs.length) {
+            const log = logs[currentLogIndex];
+            const line = document.createElement('div');
+            line.className = 'terminal-line';
+            if (log.type === 'danger') line.classList.add('danger-text');
+            line.textContent = log.text;
+            terminal.appendChild(line);
+            playAudioTone();
+            currentLogIndex++;
+            setTimeout(printLog, log.delay);
+        } else {
+            startUploadSimulation();
+        }
+    }
+
+    function startUploadSimulation() {
+        progressArea.style.display = 'block';
+        let width = 0;
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                progressLabel.textContent = "DATA EXTRACTION COMPLETE. DISCONNECTING...";
+                progressLabel.className = "terminal-line danger-text";
+                setTimeout(() => {
+                    const finalLine = document.createElement('div');
+                    finalLine.className = 'terminal-line danger-text';
+                    finalLine.style.textAlign = 'center';
+                    finalLine.textContent = "[ SYSTEM COMPROMISED - DELETING FOOTPRINTS ]";
+                    terminal.appendChild(finalLine);
+                    playAudioTone();
+                }, 1000);
+            } else {
+                width += Math.floor(Math.random() * 4) + 1;
+                if (width > 100) width = 100;
+                progressBar.style.width = width + '%';
+                progressPercent.textContent = width + '%';
+                const files = ["/etc/passwd", "/cookies.sqlite", "/secure_vault/keys.dat", "/desktop/passwords.txt"];
+                if (width % 15 === 0) {
+                    progressLabel.textContent = `UPLOADING: ${files[Math.floor(Math.random() * files.length)]}...`;
+                    playAudioTone();
+                }
+            }
+        }, 150);
+    }
+
+    window.onload = () => { setTimeout(printLog, 1000); };
+</script>
+</body>
+</html>
